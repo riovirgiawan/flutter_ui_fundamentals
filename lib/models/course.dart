@@ -28,6 +28,7 @@ class Course {
       parsedId = parsed;
     }
 
+
     final rawCode = json['code'];
     if (rawCode is! String || rawCode.trim().isEmpty) {
       throw FormatException(
