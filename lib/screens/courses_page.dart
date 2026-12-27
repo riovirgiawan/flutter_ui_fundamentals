@@ -30,7 +30,10 @@ class _CoursesPageState extends State<CoursesPage> {
 
     Future.microtask(() {
       if (!mounted) return;
-      context.read<CourseProvider>().loadCourses();
+      final provider = context.read<CourseProvider>();
+      if (provider.courses.isEmpty && !provider.isLoading) {
+        provider.loadCourses();
+      }
     });
   }
 

@@ -59,8 +59,19 @@ class _EditCoursePageState extends State<EditCoursePage> {
       return;
     }
 
+    final courseId = widget.course.id;
+    if (courseId == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('ID course tidak ditemukan untuk proses update.'),
+          backgroundColor: Colors.red,
+        ),
+      );
+      return;
+    }
+
     final course = Course(
-      id: widget.course.id,
+      id: courseId,
       code: codeController.text.trim(),
       title: titleController.text.trim(),
       credits: int.parse(creditsController.text.trim()),
@@ -69,7 +80,7 @@ class _EditCoursePageState extends State<EditCoursePage> {
 
     try {
       await context.read<CourseProvider>().updateCourse(
-        widget.course.id!,
+        courseId,
         course,
       );
 

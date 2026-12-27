@@ -1,4 +1,3 @@
-
 class Course {
   final int? id;
   final String code;
@@ -15,12 +14,55 @@ class Course {
   });
 
   factory Course.fromJson(Map<String, dynamic> json) {
+    final rawId = json['id'];
+    final int? parsedId;
+    if (rawId == null) {
+      parsedId = null;
+    } else if (rawId is int) {
+      parsedId = rawId;
+    } else {
+      final parsed = int.tryParse(rawId.toString());
+      if (parsed == null) {
+        throw FormatException('Field "id" harus berupa integer, diterima: $rawId');
+      }
+      parsedId = parsed;
+    }
+
+    final rawCode = json['code'];
+    if (rawCode is! String || rawCode.trim().isEmpty) {
+      throw FormatException(
+        'Field "code" wajib berupa String tidak kosong, diterima: $rawCode',
+      );
+    }
+
+    final rawTitle = json['title'];
+    if (rawTitle is! String || rawTitle.trim().isEmpty) {
+      throw FormatException(
+        'Field "title" wajib berupa String tidak kosong, diterima: $rawTitle',
+      );
+    }
+
+    final rawCredits = json['credits'];
+    if (rawCredits is! int) {
+      throw FormatException(
+        'Field "credits" wajib berupa integer, diterima: $rawCredits',
+      );
+    }
+
+    final rawStatus = json['status'];
+    if (rawStatus is! String ||
+        !const {'planned', 'active', 'done'}.contains(rawStatus)) {
+      throw FormatException(
+        'Field "status" harus bernilai planned, active, atau done, diterima: $rawStatus',
+      );
+    }
+
     return Course(
-      id: json['id'] as int?,
-      code: json['code'] as String,
-      title: json['title'] as String,
-      credits: json['credits'] as int,
-      status: (json['status'] as String?) ?? 'planned',
+      id: parsedId,
+      code: rawCode,
+      title: rawTitle,
+      credits: rawCredits,
+      status: rawStatus,
     );
   }
 

@@ -23,6 +23,8 @@ class CourseProvider extends ChangeNotifier {
 
   // Mengambil data mata kuliah melalui Repository
   Future<void> loadCourses() async {
+    if (isLoading) return;
+
     isLoading = true;
     error = null;
     notifyListeners();
