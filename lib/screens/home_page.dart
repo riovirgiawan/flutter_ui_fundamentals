@@ -4,7 +4,7 @@ import 'package:provider/provider.dart';
 import '../models/course.dart';
 import '../providers/course_provider.dart';
 import 'course_detail_page.dart';
-import '../pages/edit_course_page.dart';
+import 'edit_course_page.dart';
 
 const String studentName = 'Gede Rio Virgiawan Saputra';
 const String studentId = '2415051015';
