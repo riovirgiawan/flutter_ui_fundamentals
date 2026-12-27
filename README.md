@@ -2,6 +2,23 @@
 
 Aplikasi **Course Explorer** merupakan aplikasi Flutter untuk menampilkan informasi mata kuliah, mengelola daftar favorit secara lintas halaman, serta melakukan operasi CRUD (Create, Read, Update, Delete) dengan arsitektur berlapis yang mendukung **Supabase** maupun **REST API**.
 
+## Identitas Pengembang
+
+- **Nama:** Gede Rio Virgiawan Saputra
+- **NIM:** 2415051015
+- **Program Studi:** Pendidikan Teknik Informatika
+- **Universitas:** Universitas Pendidikan Ganesha
+
+## Fitur Aplikasi
+
+- Menampilkan daftar mata kuliah dari Supabase.
+- Menambahkan mata kuliah baru.
+- Mengubah data mata kuliah.
+- Menghapus mata kuliah dengan konfirmasi.
+- Mengelola daftar mata kuliah favorit.
+- Menampilkan detail mata kuliah.
+- Menangani kondisi loading, error, dan data kosong.
+
 ## Cara Menjalankan Project
 
 1. Pastikan Flutter SDK telah terpasang (`flutter doctor`).
