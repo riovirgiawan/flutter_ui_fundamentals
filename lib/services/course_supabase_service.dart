@@ -17,7 +17,6 @@ class CourseSupabaseService implements CourseDataSource {
         .toList();
   }
 
-
   @override
   Future<Course> createCourse(Course course) async {
     final data = await supabase
@@ -29,7 +28,6 @@ class CourseSupabaseService implements CourseDataSource {
     return Course.fromJson(data);
   }
 
-
   @override
   Future<void> updateCourse(int id, Course course) async {
     await supabase
@@ -37,7 +35,6 @@ class CourseSupabaseService implements CourseDataSource {
         .update(course.toJson())
         .eq('id', id);
   }
-
 
   @override
   Future<void> deleteCourse(int id) async {
