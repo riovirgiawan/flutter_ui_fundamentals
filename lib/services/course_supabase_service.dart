@@ -35,7 +35,7 @@ class CourseSupabaseService implements CourseDataSource {
         .update(course.toJson())
         .eq('id', id);
   }
-
+  
   @override
   Future<void> deleteCourse(int id) async {
     await supabase
